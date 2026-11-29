@@ -99,10 +99,9 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 .cta:active{transform:scale(.97)}
 .cta svg{position:absolute;inset:0;width:100%;height:100%}
 .cta span{position:relative;display:grid;place-items:center;height:100%;font-weight:800;font-size:16px;letter-spacing:.22em;padding-left:.22em;color:#ffe9b0;text-shadow:0 1px 0 rgba(70,10,0,.6)}
-.cta .shine{position:absolute;inset:0;overflow:hidden;clip-path:path("M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z");pointer-events:none}
-.cta .shine::before{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);animation:ctaSh 3.6s ease-in-out infinite}
-@keyframes ctaSh{0%,55%{left:-40%}100%{left:120%}}
-@media (prefers-reduced-motion:reduce){.cta .shine::before{animation:none}}
+@keyframes ctaSh{0%,55%{transform:translateX(0)}100%{transform:translateX(460px)}}
+.cta .csh{animation:ctaSh 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){}
 /* --- prize floor (giant number lying on the floor, characters standing on it) --- */
 .pool{padding-top:110px;position:relative}
 .pool .lbl{position:relative;z-index:3}
@@ -214,59 +213,64 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 /* --- format (screen 3) --- */
 .fmt{padding:88px 20px 0;text-align:center}
 .fmt .lbl{display:block}
-.f-h{margin-top:10px;font-size:22px;font-weight:700;letter-spacing:.02em;background:linear-gradient(180deg,#fff6da,#efc673);-webkit-background-clip:text;background-clip:text;color:transparent}
-.f-stats{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.f-stats div{padding:14px 6px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(233,194,122,.28)}
-.f-stats b{display:block;font-family:'Display',serif;font-weight:700;font-size:30px;line-height:1.1;background:linear-gradient(180deg,#fffdf3,#f0c46a 70%,#c98f3c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.f-stats small{font-size:12px;color:var(--txt2)}
-.f-note{margin-top:10px;font-size:12.5px;color:var(--txt2)}
-.stg{margin-top:26px;text-align:left;border-radius:24px;padding:18px 16px 16px;position:relative;
+.f-h{margin-top:10px;font-size:24px;font-weight:700;letter-spacing:.02em;background:linear-gradient(180deg,#fff6da,#efc673);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-meta{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;color:var(--txt2)}
+.f-meta i{width:4px;height:4px;transform:rotate(45deg);background:#e9c27a}
+.map{position:relative;margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr)}
+.map::before{content:"";position:absolute;left:16.6%;right:16.6%;top:22px;height:1.5px;background:linear-gradient(90deg,#e9c27a,#e9c27a 60%,#ff9a6a);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.map.in::before{transform:none}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.node .ic{width:44px;height:44px;margin-bottom:8px;border-radius:50%;display:grid;place-items:center;font-family:'Display',serif;font-weight:700;font-size:15px;color:#f4d488;background:#0f302c;border:1.5px solid #e9c27a;box-shadow:0 0 0 4px rgba(11,39,36,.9)}
+.node b{font-size:14px;font-weight:700;color:#fff}
+.node small{font-size:11px;color:var(--txt2)}
+.node.win .ic{background:linear-gradient(180deg,#e0473a,#9e2216);color:#ffe3a0;border-color:#f3cf7a;animation:pulse 2.2s ease-in-out infinite}
+.node .ic svg,.cm .ic svg{width:20px;height:20px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(11,39,36,.9),0 0 14px rgba(255,150,80,.5)}50%{box-shadow:0 0 0 4px rgba(11,39,36,.9),0 0 26px rgba(255,150,80,.9)}}
+.stg{margin-top:30px;text-align:left;border-radius:24px;padding:18px 16px 16px;position:relative;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(233,194,122,.3);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.stg.s2c{border-color:rgba(255,150,110,.45);background:linear-gradient(180deg,rgba(196,46,28,.22),rgba(120,20,12,.12))}
 .stg header{display:flex;align-items:center;gap:12px}
 .stg .no{font-family:'Display',serif;font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1px #e9c27a}
-.stg header b{display:block;font-size:18px;font-weight:700;color:#fff}
-.stg header small{font-size:12.5px;color:var(--gold)}
-.stg.s2c{border-color:rgba(255,150,110,.45);background:linear-gradient(180deg,rgba(196,46,28,.22),rgba(120,20,12,.12))}
-.sub{margin:22px 0 10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--txt2)}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:118px}
-.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
-.bars i{order:2;width:100%;border-radius:10px 10px 4px 4px;height:calc(var(--v)/var(--max)*72px);transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1);
-  background:linear-gradient(180deg,#f6d27a,#b97528);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.bars div:first-child i{background:linear-gradient(180deg,#fff1c4,#e9b04a 50%,#a86b1c);box-shadow:inset 0 1px 0 #fff,0 0 16px rgba(255,190,90,.45)}
-.bars b{order:1;font-family:'Display',serif;font-weight:700;font-size:20px;color:#fff1c4;margin-bottom:4px;opacity:0;transition:opacity .5s .6s}
-.bars small{order:3;margin-top:6px;font-size:11.5px;color:var(--txt2)}
-.stg.in .bars i{transform:none}.stg.in .bars b{opacity:1}
-.bars div:nth-child(2) i{transition-delay:.1s}.bars div:nth-child(3) i{transition-delay:.2s}.bars div:nth-child(4) i{transition-delay:.3s}
-.seed{display:grid;gap:8px}
-.seed div{display:flex;align-items:center;gap:10px;font-size:14px;color:#fff}
-.seed span{width:56px;flex:none}
-.seed em{flex:1;height:1px;background:linear-gradient(90deg,rgba(233,194,122,.2),rgba(233,194,122,.8));position:relative}
-.seed em::after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:6px solid #e9c27a;border-right:0}
-.seed b{width:44px;text-align:center;padding:4px 0;border-radius:10px;font-family:'Display',serif;font-weight:700;font-size:16px;color:#5a1a0c;background:linear-gradient(180deg,#fff1c4,#e2ae55)}
-.tiny{margin-top:12px;font-size:12px;color:var(--txt2)}
-.flow{position:relative;height:56px;display:flex;justify-content:center}
+.stg header div{flex:1}
+.stg header small{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.stg header b{display:block;font-size:20px;font-weight:700;color:#fff;line-height:1.2}
+.stg .tag{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#5a1a0c;background:linear-gradient(180deg,#fff1c4,#e2ae55)}
+.games{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.games span{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#fff1c4;background:rgba(0,0,0,.22);border:1px solid rgba(233,194,122,.25)}
+.sub{margin:20px 0 10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--txt2)}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;border:1px solid rgba(233,194,122,.3)}
+.pts div{display:flex;flex-direction:column;align-items:center;padding:10px 0 9px;background:rgba(0,0,0,.18)}
+.pts div+div{border-left:1px solid rgba(233,194,122,.18)}
+.pts em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--txt2);margin-top:-2px}
+.pts .g em{color:#f4d488}
+.pts small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--txt2)}
+.pts b{font-family:'Display',serif;font-weight:700;font-size:26px;line-height:1.15;color:#fff1c4}
+.pts .g{background:linear-gradient(180deg,rgba(255,214,130,.28),rgba(255,214,130,.08))}
+.pts .g small{color:#f4d488}.pts .g b{background:linear-gradient(180deg,#fffdf3,#f0c46a 70%,#c98f3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seed{display:grid;gap:6px}
+.seed div{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18);font-size:14px;color:#fff}
+.seed span:nth-child(2){flex:1}
+.seed .rk{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:'Display',serif;font-weight:700;font-size:13px;color:#f4d488;border:1px solid rgba(233,194,122,.5)}
+.seed .rk.g{background:linear-gradient(180deg,#fff1c4,#e2ae55);color:#5a1a0c;border:0}
+.seed b{font-family:'Display',serif;font-weight:700;font-size:17px;color:#ffe3a0}
+.spec{margin-top:14px;font-size:11.5px;letter-spacing:.02em;color:var(--txt2)}
+.flow{position:relative;height:46px;display:flex;justify-content:center}
 .flow i{width:1.5px;height:100%;background:linear-gradient(180deg,rgba(233,194,122,.1),#e9c27a);position:relative;overflow:hidden}
 .flow i::after{content:"";position:absolute;left:-2px;width:6px;height:14px;border-radius:3px;background:#fff1c4;box-shadow:0 0 10px #ffd27a;animation:drip 1.8s ease-in infinite}
 @keyframes drip{from{top:-14px}to{top:100%}}
 .flow b{position:absolute;bottom:-2px;width:10px;height:10px;transform:rotate(45deg);background:#e9c27a;box-shadow:0 0 10px rgba(255,200,110,.8)}
-.road .track{position:relative;height:12px;border-radius:99px;background:rgba(0,0,0,.25);border:1px solid rgba(255,220,160,.25);margin:8px 6px 26px}
-.road .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#b97528,#f6d27a 70%,#fff3cf);box-shadow:0 0 14px rgba(255,190,90,.6);transition:width 1.8s cubic-bezier(.2,.8,.2,1) .3s}
-.stg.in .road .fill{width:100%}
-.road .mk{position:absolute;top:18px;font-family:'Display',serif;font-weight:700;font-size:13px;color:var(--txt2)}
-.road .m0{left:0}.road .m18{right:0;color:#ffe3a0}
-.road .m18::before{content:"";position:absolute;right:2px;top:-24px;width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff1c4;box-shadow:0 0 12px #ffd27a}
-.steps3{list-style:none;display:grid;gap:12px;position:relative}
-.steps3::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:linear-gradient(180deg,rgba(233,194,122,.2),rgba(233,194,122,.8))}
-.steps3 li{display:flex;align-items:center;gap:12px;position:relative}
-.steps3 .dot{flex:none;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;font-family:'Display',serif;font-weight:700;font-size:14px;
-  color:#fff1c4;background:#3a0f0b;border:1.5px solid #e9c27a}
-.steps3 .dot.lock{background:linear-gradient(180deg,#fff1c4,#e2ae55);color:#5a1a0c}
-.steps3 .dot.crown{background:linear-gradient(180deg,#e0473a,#9e2216);color:#ffe3a0;box-shadow:0 0 0 3px rgba(233,194,122,.25),0 0 18px rgba(255,150,80,.6);animation:pulse 2.2s ease-in-out infinite}
-.steps3 .dot svg{width:18px;height:18px}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(233,194,122,.08),0 0 26px rgba(255,150,80,.8)}}
-.steps3 b{display:block;font-size:14.5px;font-weight:700;color:#fff}
-.steps3 small{font-size:12px;color:var(--txt2)}
-@media (prefers-reduced-motion:reduce){.flow i::after,.steps3 .dot.crown{animation:none}.bars i,.road .fill{transition:none}}
+.cm{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center}
+.cm-s{display:flex;flex-direction:column;align-items:center;padding:14px 6px 12px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(233,194,122,.35)}
+.cm-s b{font-family:'Display',serif;font-weight:700;font-size:34px;line-height:1;background:linear-gradient(180deg,#fffdf3,#f0c46a 70%,#c98f3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm-s small{margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt2)}
+.cm-s em{margin-top:8px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;color:#fff}
+.cm-s.win{border-color:#f3cf7a;background:linear-gradient(180deg,rgba(224,71,58,.5),rgba(120,20,12,.4));box-shadow:0 0 20px rgba(255,150,80,.3)}
+.cm-s .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ffe3a0;background:linear-gradient(180deg,#e0473a,#9e2216);border:1.5px solid #f3cf7a}
+.cm-a{position:relative;height:2px;margin:0 6px;background:linear-gradient(90deg,#e9c27a,#ff9a6a)}
+.cm-a::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:7px solid #ff9a6a;border-right:0}
+.cm-a i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:#fff1c4;box-shadow:0 0 8px #ffd27a;animation:run 1.6s ease-in-out infinite}
+@keyframes run{from{left:0;opacity:0}20%{opacity:1}to{left:calc(100% - 6px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flow i::after,.node.win .ic,.cm-a i{animation:none}.map::before{transition:none;transform:none}}
 /* --- organiser & sponsors --- */
 .org{padding-top:56px}
 .org .name{margin-top:10px;font-size:17px;font-weight:600;letter-spacing:.16em;margin-right:-.16em;color:var(--cream)}
@@ -368,8 +372,8 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 
 
       <a class="cta rise js-register" style="animation-delay:.55s" href="#">
-        <svg viewBox="0 0 320 60" aria-hidden="true"><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="url(#pr)"/><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="none" stroke="#4a2606" stroke-width="5"/><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="none" stroke="url(#cg)" stroke-width="3.2"/><path d="M21 10 H299 A8 8 0 0 0 307 18 L310 30.0 L307 42 A8 8 0 0 0 299 50 H21 A8 8 0 0 0 13 42 L10 30.0 L13 18 A8 8 0 0 0 21 10 Z" fill="none" stroke="#f6d27a" stroke-opacity=".5" stroke-width=".9"/><g transform="translate(22 30.0) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#a3271b" stroke="url(#cg)" stroke-width="1.6"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" fill="#f6d27a"/></g><g transform="translate(298 30.0) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#a3271b" stroke="url(#cg)" stroke-width="1.6"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" fill="#f6d27a"/></g></svg>
-        <span>ĐĂNG KÝ NGAY</span><i class="shine"></i>
+        <svg viewBox="0 0 320 60" aria-hidden="true"><defs><clipPath id="ctaClip"><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z"/></clipPath><linearGradient id="ctaSh" x1="0" x2="1"><stop offset="0" stop-color="#fff0c8" stop-opacity="0"/><stop offset=".5" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></linearGradient></defs><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="url(#pr)"/><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="none" stroke="#4a2606" stroke-width="5"/><path d="M19 5 H301 A12 12 0 0 0 313 17 L318 30.0 L313 43 A12 12 0 0 0 301 55 H19 A12 12 0 0 0 7 43 L2 30.0 L7 17 A12 12 0 0 0 19 5 Z" fill="none" stroke="url(#cg)" stroke-width="3.2"/><path d="M21 10 H299 A8 8 0 0 0 307 18 L310 30.0 L307 42 A8 8 0 0 0 299 50 H21 A8 8 0 0 0 13 42 L10 30.0 L13 18 A8 8 0 0 0 21 10 Z" fill="none" stroke="#f6d27a" stroke-opacity=".5" stroke-width=".9"/><g transform="translate(22 30.0) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#a3271b" stroke="url(#cg)" stroke-width="1.6"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" fill="#f6d27a"/></g><g transform="translate(298 30.0) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#a3271b" stroke="url(#cg)" stroke-width="1.6"/><rect x="-1.8" y="-1.8" width="3.6" height="3.6" fill="#f6d27a"/></g><g clip-path="url(#ctaClip)"><rect class="csh" x="-90" y="-10" width="70" height="80" fill="url(#ctaSh)" transform="skewX(-20)"/></g></svg>
+        <span>ĐĂNG KÝ NGAY</span>
       </a>
       <a class="scroll rise" style="animation-delay:.6s" href="#s2" aria-label="Cuộn xuống">
         <svg viewBox="0 0 30 9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1.5L15 7.5L28 1.5"/></svg>
@@ -450,56 +454,45 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 
     <div class="fmt" id="the-thuc">
       <span class="lbl rv">Thể thức</span>
-      <h2 class="f-h rv" style="--d:.05s">Đánh đôi · Lật kèo · Chốt hạ</h2>
+      <h2 class="f-h rv" style="--d:.05s">Lộ trình giải đấu</h2>
+      <div class="f-meta rv" style="--d:.1s"><span>Double Up 2v2</span><i></i><span>Cố định đội hình</span><i></i><span>4 đội / sảnh</span></div>
 
-      <div class="f-stats">
-        <div class="rv pop" style="--d:.05s"><b>8</b><small>người chơi</small></div>
-        <div class="rv pop" style="--d:.12s"><b>4</b><small>đội · 2 người</small></div>
-        <div class="rv pop" style="--d:.19s"><b>5–6</b><small>ván đấu</small></div>
+      <div class="map rv" style="--d:.15s">
+        <div class="node"><span class="ic">01</span><b>Vòng loại</b><small>Warm Up · 2 ván</small></div>
+        <div class="node"><span class="ic">02</span><b>Chung kết</b><small>Checkmate 18 điểm</small></div>
+        <div class="node win"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.6-9-4.4 4-3-6-3 6-4.4-4z" fill="currentColor"/></svg></span><b>Vô địch</b><small>Cặp đôi vô địch</small></div>
       </div>
-      <p class="f-note rv">Giữ nguyên đồng đội suốt giải</p>
 
-      <!-- STAGE 1 -->
       <section class="stg rv">
-        <header><span class="no">01</span><div><b>Warm up</b><small>Phân hạt giống · Ván 1–2</small></div></header>
-        <div class="sub">Điểm mỗi ván</div>
-        <div class="bars" style="--max:7">
-          <div style="--v:5"><i></i><b>5</b><small>Top 1</small></div>
-          <div style="--v:4"><i></i><b>4</b><small>Top 2</small></div>
-          <div style="--v:3"><i></i><b>3</b><small>Top 3</small></div>
-          <div style="--v:2"><i></i><b>2</b><small>Top 4</small></div>
-        </div>
-        <div class="sub">Quy đổi hạng → điểm khởi đầu chặng 2</div>
+        <header><span class="no">01</span><div><small>Vòng loại</small><b>Warm Up</b></div><span class="tag">2 ván</span></header>
+        <div class="games"><span>Ván 1</span><span>Ván 2</span></div>
+        <div class="sub">Điểm thứ hạng trong sảnh</div>
+        <div class="pts"><div class="g"><small>#1</small><b>5</b><em>điểm</em></div><div class=""><small>#2</small><b>4</b><em>điểm</em></div><div class=""><small>#3</small><b>3</b><em>điểm</em></div><div class=""><small>#4</small><b>2</b><em>điểm</em></div></div>
+        <div class="spec" style="margin-top:10px">Xếp hạng theo tổng điểm 2 ván</div>
+        <div class="sub">Hạt giống chung kết</div>
         <div class="seed">
-          <div><span>Hạng 1</span><em></em><b>+7</b></div>
-          <div><span>Hạng 2</span><em></em><b>+5</b></div>
-          <div><span>Hạng 3</span><em></em><b>+3</b></div>
-          <div><span>Hạng 4</span><em></em><b>+2</b></div>
+          <div><span class="rk g">1</span><span>Hạng 1</span><b>+7</b></div>
+          <div><span class="rk">2</span><span>Hạng 2</span><b>+5</b></div>
+          <div><span class="rk">3</span><span>Hạng 3</span><b>+3</b></div>
+          <div><span class="rk">4</span><span>Hạng 4</span><b>+2</b></div>
         </div>
-        <p class="tiny">Điểm warm up chỉ để xếp hạng, không cộng dồn.</p>
+        <div class="spec">Điểm vòng loại không cộng dồn vào chung kết</div>
       </section>
 
       <div class="flow rv" aria-hidden="true"><i></i><b></b></div>
 
-      <!-- STAGE 2 -->
       <section class="stg s2c rv">
-        <header><span class="no">02</span><div><b>Checkmate</b><small>Chung kết · Từ ván 3</small></div></header>
-        <div class="sub">Điểm mỗi ván</div>
-        <div class="bars" style="--max:7">
-          <div style="--v:7"><i></i><b>7</b><small>Top 1</small></div>
-          <div style="--v:5"><i></i><b>5</b><small>Top 2</small></div>
-          <div style="--v:3"><i></i><b>3</b><small>Top 3</small></div>
-          <div style="--v:2"><i></i><b>2</b><small>Top 4</small></div>
+        <header><span class="no">02</span><div><small>Chung kết</small><b>Checkmate</b></div><span class="tag">Ván 3+</span></header>
+        <div class="games"><span>Điểm khởi đầu</span><span>+ Điểm chung kết</span></div>
+        <div class="sub">Điểm thứ hạng trong sảnh</div>
+        <div class="pts"><div class="g"><small>#1</small><b>7</b><em>điểm</em></div><div class=""><small>#2</small><b>5</b><em>điểm</em></div><div class=""><small>#3</small><b>3</b><em>điểm</em></div><div class=""><small>#4</small><b>2</b><em>điểm</em></div></div>
+        <div class="sub">Điều kiện vô địch</div>
+        <div class="cm">
+          <div class="cm-s"><b>18</b><small>Điểm</small><em>Checkmate</em></div>
+          <div class="cm-a" aria-hidden="true"><i></i></div>
+          <div class="cm-s win"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.6-9-4.4 4-3-6-3 6-4.4-4z" fill="currentColor"/></svg></span><small>Top 1</small><em>Vô địch</em></div>
         </div>
-        <div class="sub">Đường tới ngôi vương</div>
-        <div class="road">
-          <div class="track"><i class="fill"></i><span class="mk m0">0</span><span class="mk m18">18</span></div>
-          <ol class="steps3">
-            <li><span class="dot">1</span><div><b>Tích điểm</b><small>Khởi đầu + điểm chặng 2</small></div></li>
-            <li><span class="dot lock">18</span><div><b>Mở khóa Checkmate</b><small>Chạm mốc 18 điểm</small></div></li>
-            <li><span class="dot crown"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.6-9-4.4 4-3-6-3 6-4.4-4z" fill="currentColor"/></svg></span><div><b>Top 1 kế tiếp = Vô địch</b><small>Ván chạm mốc 18 chưa tính</small></div></li>
-          </ol>
-        </div>
+        <div class="spec">Checkmate có hiệu lực từ ván kế tiếp</div><div class="spec" style="margin-top:4px">Không loại trực tiếp</div>
       </section>
     </div>
 
